@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>찰떡콩떡 코인찾기</title>
+  <!-- 구글 폰트 -->
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Jua', sans-serif;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      color: #333;
+    }
+    .container {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 90%;
+      max-width: 500px;
+      animation: fadeIn 0.6s ease;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 25px;
+      color: #2c3e50;
+    }
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 25px;
+      color: #34495e;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+    }
+    .start-btn {
+      background: #6c5ce7;
+      color: white;
+    }
+    .start-btn:hover {
+      background: #5a4bcf;
+    }
+    .option-btn {
+      background: #f9f9f9;
+      border: 2px solid #e1e1e1;
+      color: #2c3e50;
+    }
+    .option-btn:hover {
+      background: #f1f1f1;
+      border-color: #bbb;
+    }
+    .result-box {
+      margin-top: 20px;
+      padding: 25px;
+      border-radius: 16px;
+      background: #f0f8ff;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+      animation: fadeIn 0.8s ease;
+    }
+    ul {
+      text-align: left;
+      display: inline-block;
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <h1>🍭찰떡콩떡 코인찾기🍭</h1>
+    <button class="start-btn" onclick="startQuiz()">Start!</button>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "Q1. 오랜만에 찾아온 장기 연휴! 어디로 가볼까?✈️",
+        options: [
+          "구관이 명관이지, 자주 가던 여행지에 간다",
+          "어디론가 새로운 미지의 여행지를 개척한다"
+        ]
+      },
+      {
+        q: "Q2. 길을 가다가 SNS 품절대란템🔔을 발견했을때?!",
+        options: [
+          "필요는 없지만 궁금하니 사본다",
+          "그냥 지나친다"
+        ]
+      },
+      {
+        q: "Q3. 설레는 가을~ 이런 사랑이 하고 싶다!! ❤️",
+        options: [
+          "도파민 터지는 운명적인 쾌속 사랑",
+          "잔잔하게 스며드는 설렘이 오래 가는 사랑"
+        ]
+      },
+      {
+        q: "Q4. 모두가 입을 모아 칭찬하는 저 사람!🤓",
+        options: [
+          "얼마나 좋은 사람일까 기대된다",
+          "완벽한 사람은 없지, 의심스러운 눈으로 탐색한다"
+        ]
+      }
+    ];
+
+    let step = 0;
+    let answers = [];
+
+    function startQuiz() {
+      step = 0;
+      answers = [];
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const app = document.getElementById("app");
+      if (step < questions.length) {
+        const q = questions[step];
+        app.innerHTML = `
+          <h2>${q.q}</h2>
+          ${q.options.map((opt, idx) =>
+            `<button class="option-btn" onclick="handleAnswer('${opt}')">${opt}</button>`
+          ).join("")}
+        `;
+      } else {
+        showResult();
+      }
+    }
+
+    function handleAnswer(option) {
+      answers.push(option);
+      step++;
+      showQuestion();
+    }
+
+    function showResult() {
+      let resultType = "";
+      let resultDesc = "";
+      let coins = [];
+
+      if (
+        answers[0].includes("구관이 명관") &&
+        answers[1].includes("지나친다") &&
+        answers[2].includes("오래") &&
+        answers[3].includes("의심")
+      ) {
+        resultType = "🛡 전통 보수파";
+        resultDesc = "기본에 충실하고 안정적인 블록체인 인프라를 신뢰하는 타입";
+        coins = ["Bitcoin (BTC)", "Ethereum (ETH)", "Solana (SOL)"];
+      } else if (
+        answers[0].includes("새로운") &&
+        answers[1].includes("지나친다") &&
+        answers[2].includes("오래") &&
+        answers[3].includes("의심")
+      ) {
+        resultType = "⚖️ 현실 개척자";
+        resultDesc = "새로운 금융 실험과 혁신을 장기적으로 믿는 타입";
+        coins = ["Uniswap (UNI)", "Aave (AAVE)", "Curve (CRV)"];
+      } else if (
+        answers[0].includes("새로운") &&
+        answers[1].includes("사본다") &&
+        answers[2].includes("도파민") &&
+        answers[3].includes("기대")
+      ) {
+        resultType = "🚀 밈 전사";
+        resultDesc = "유행과 커뮤니티의 힘을 믿고 한방을 노리는 타입";
+        coins = ["Dogecoin (DOGE)", "Shiba Inu (SHIB)", "Pepe (PEPE)"];
+      } else if (
+        answers[0].includes("구관이 명관") &&
+        answers[1].includes("지나친다") &&
+        answers[2].includes("오래") &&
+        answers[3].includes("기대")
+      ) {
+        resultType = "예금이나 하시는게..😂😭";
+        resultDesc = "코인판은 너무 위험해요. 당신은 그냥 은행 예금이 딱 맞습니다!";
+        coins = ["예금 상품 (USD)", "적금 (KRW)", "국채 (Safe Bonds)"];
+      } else {
+        resultType = "🔮 테크 드리머";
+        resultDesc = "미래 기술과 AI가 블록체인과 결합할 잠재력을 믿는 타입";
+        coins = ["Render (RNDR)", "Fetch.ai (FET)", "SingularityNET (AGIX)"];
+      }
+
+      const app = document.getElementById("app");
+      app.innerHTML = `
+        <h2>✨ 결과 확인 ✨</h2>
+        <div class="result-box">
+          <h3 style="font-size:1.5rem;">${resultType}</h3>
+          <p style="margin:10px 0 20px;">${resultDesc}</p>
+          <p><strong>추천:</strong></p>
+          <ul>${coins.map(c => `<li>✔ ${c}</li>`).join("")}</ul>
+        </div>
+        <button class="start-btn" onclick="startQuiz()">다시 하기</button>
+      `;
+    }
+  </script>
+</body>
+</html>
